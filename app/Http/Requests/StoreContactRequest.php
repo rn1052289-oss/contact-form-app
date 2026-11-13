@@ -38,8 +38,8 @@ class StoreContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'last_name.required' => '姓を入力してください',
-            'first_name.required' => '名を入力してください',
+            'first_name.required' => '姓を入力してください',
+            'last_name.required' => '名を入力してください',
             'gender.required' => '性別を選択してください',
             'email.required' => 'メールアドレスを入力してください',
             'email.email' => 'メールアドレスはメール形式で入力してください',

@@ -64,16 +64,30 @@ class Contact extends Model
         $date = $filters['date'] ?? null;
 
         if ($keyword !== null && $keyword !== '') {
-            $emailOperator = $emailUsesPartialMatch ? 'like' : '=';
-            $emailValue = $emailUsesPartialMatch
-                ? "%{$keyword}%"
-                : $keyword;
+            // 「山田 太郎」のように空白（全角を含む）で区切られた語は、すべてを含むものに絞り込む
+            $terms = preg_split('/[\s　]+/u', trim($keyword), -1, PREG_SPLIT_NO_EMPTY) ?: [$keyword];
 
-            $query->where(function (Builder $query) use ($keyword, $emailOperator, $emailValue) {
-                $query
-                    ->where('first_name', 'like', "%{$keyword}%")
-                    ->orWhere('last_name', 'like', "%{$keyword}%")
-                    ->orWhere('email', $emailOperator, $emailValue);
+            $query->where(function (Builder $query) use ($terms, $emailUsesPartialMatch) {
+                $query->where(function (Builder $query) use ($terms, $emailUsesPartialMatch) {
+                    foreach ($terms as $term) {
+                        $query->where(function (Builder $query) use ($term, $emailUsesPartialMatch) {
+                            $query
+                                ->where('first_name', 'like', "%{$term}%")
+                                ->orWhere('last_name', 'like', "%{$term}%")
+                                ->orWhere(
+                                    'email',
+                                    $emailUsesPartialMatch ? 'like' : '=',
+                                    $emailUsesPartialMatch ? "%{$term}%" : $term
+                                );
+                        });
+                    }
+                });
+
+                // 「山田太郎」のように空白なしで入力された氏名にも一致させる
+                $fullNameSql = $query->getConnection()->getDriverName() === 'sqlite'
+                    ? 'first_name || last_name'
+                    : 'CONCAT(first_name, last_name)';
+                $query->orWhereRaw("{$fullNameSql} like ?", ['%'.implode('', $terms).'%']);
             });
         }
 

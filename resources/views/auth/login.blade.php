@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="ログイン">
     <div class="min-h-screen flex flex-col justify-center items-center py-6 px-4">
         <div class="w-full max-w-md">
             <h1 class="text-3xl font-serif text-amber-900 text-center mb-6">{{ __('Login') }}</h1>

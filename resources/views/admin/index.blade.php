@@ -1,9 +1,9 @@
-<x-app-layout>
+<x-app-layout title="お問い合わせ一覧">
     <x-slot name="header">
         <form action="/logout" method="post">
             @csrf
             <button
-                class="px-5 py-1.5 border border-[#ddd8d3] text-[#c4bab0] bg-white rounded hover:bg-gray-50 transition lowercase text-sm">logout</button>
+                class="px-5 py-1.5 border border-[#ddd8d3] text-[#7d7470] bg-white rounded hover:bg-gray-50 transition lowercase text-sm">logout</button>
         </form>
     </x-slot>
 
@@ -58,7 +58,7 @@
                     </div>
                     <div>
                         <a href="/contacts/export?{{ http_build_query(request()->query()) }}"
-                            class="px-6 py-2 bg-amber-600 text-white rounded hover:bg-amber-700 inline-block">
+                            class="px-6 py-2 bg-amber-700 text-white rounded hover:bg-amber-800 inline-block">
                             エクスポート
                         </a>
                     </div>

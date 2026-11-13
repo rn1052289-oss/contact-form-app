@@ -44,7 +44,7 @@ class AdminManagementTest extends TestCase
         // 「山田」で検索
         $response = $this
             ->actingAs($user)
-            ->get('/admin?keyword=山田');
+            ->get('/admin?'.http_build_query(['keyword' => '山田']));
 
         // 山田だけが表示されることを確認
         $response
@@ -314,6 +314,63 @@ class AdminManagementTest extends TestCase
         $this->assertDatabaseMissing('contacts', [
             'id' => $contact->id,
         ]);
+    }
+
+    /**
+     * 姓と名を空白で区切ったフルネーム、または空白なしのフルネームで検索できることをテスト
+     */
+    public function test_contacts_can_be_searched_by_full_name()
+    {
+        $user = User::factory()->create();
+        $category = Category::create(['content' => '商品について']);
+
+        $this->createContact([
+            'category_id' => $category->id,
+            'first_name' => '山田',
+            'last_name' => '太郎',
+        ]);
+        $this->createContact([
+            'category_id' => $category->id,
+            'first_name' => '山田',
+            'last_name' => '花子',
+        ]);
+
+        foreach (['山田 太郎', '山田　太郎', '山田太郎'] as $keyword) {
+            $this
+                ->actingAs($user)
+                ->get('/admin?'.http_build_query(['keyword' => $keyword]))
+                ->assertOk()
+                ->assertSee('太郎')
+                ->assertDontSee('花子');
+        }
+    }
+
+    /**
+     * CSV で、先頭が式の記号になっている値の前に ' が付くことをテスト
+     */
+    public function test_export_escapes_values_that_start_like_formulas()
+    {
+        $user = User::factory()->create();
+        $category = Category::create(['content' => '商品について']);
+
+        $this->createContact([
+            'category_id' => $category->id,
+            'first_name' => '=HYPERLINK("https://example.com")',
+            'last_name' => '太郎',
+            'detail' => '@SUM(1+1)',
+            'address' => '-東京都',
+        ]);
+
+        $response = $this->actingAs($user)->get('/contacts/export');
+
+        $response->assertOk();
+        $csv = $response->streamedContent();
+
+        $this->assertStringContainsString("\"'=HYPERLINK(\"\"https://example.com\"\") 太郎\"", $csv);
+        $this->assertStringContainsString("'@SUM(1+1)", $csv);
+        $this->assertStringContainsString("'-東京都", $csv);
+        $this->assertStringNotContainsString(',=HYPERLINK', $csv);
+        $this->assertStringNotContainsString(',"=HYPERLINK', $csv);
     }
 
     /**

@@ -222,4 +222,26 @@ class ContactFormTest extends TestCase
         $this->assertDatabaseCount('contacts', 0);
         $this->assertDatabaseCount('contact_tag', 0);
     }
+
+    public function test_name_error_messages_match_the_order_of_the_name_fields(): void
+    {
+        // 1つ目の欄（first_name、例: 山田）は姓、2つ目の欄（last_name、例: 太郎）は名
+        $response = $this
+            ->from(route('contact.index'))
+            ->post(route('contacts.confirm'), []);
+
+        $response->assertSessionHasErrors([
+            'first_name' => '姓を入力してください',
+            'last_name' => '名を入力してください',
+        ]);
+    }
+
+    public function test_contact_submission_is_rate_limited(): void
+    {
+        for ($i = 0; $i < 10; $i++) {
+            $this->post(route('contacts.store'), [])->assertStatus(302);
+        }
+
+        $this->post(route('contacts.store'), [])->assertStatus(429);
+    }
 }
