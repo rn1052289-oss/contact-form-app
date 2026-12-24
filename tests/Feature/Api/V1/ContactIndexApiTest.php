@@ -92,7 +92,7 @@ class ContactIndexApiTest extends TestCase
             ]);
 
         // Act
-        $response = $this->getJson('/api/v1/contacts?keyword=山田');
+        $response = $this->getJson('/api/v1/contacts?'.http_build_query(['keyword' => '山田']));
 
         // Assert
         $response

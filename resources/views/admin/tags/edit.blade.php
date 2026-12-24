@@ -1,9 +1,9 @@
-<x-app-layout>
+<x-app-layout title="タグの編集">
     <x-slot name="header">
         <form action="/logout" method="post">
             @csrf
             <button
-                class="px-5 py-1.5 border border-[#ddd8d3] text-[#c4bab0] bg-white rounded hover:bg-gray-50 transition lowercase text-sm">logout</button>
+                class="px-5 py-1.5 border border-[#ddd8d3] text-[#7d7470] bg-white rounded hover:bg-gray-50 transition lowercase text-sm">logout</button>
         </form>
     </x-slot>
 

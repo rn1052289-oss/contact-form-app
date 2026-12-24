@@ -1,6 +1,6 @@
-<x-guest-layout>
+<x-guest-layout title="入力内容の確認">
     <div class="bg-white min-h-screen">
-        <div class="max-w-3xl mx-auto px-8 py-12">
+        <div class="max-w-3xl mx-auto px-4 sm:px-8 py-12">
             <h1 class="text-2xl font-serif text-[#6b5744] text-center mb-10">Confirm</h1>
 
             <!-- 確認画面 -->
@@ -9,20 +9,20 @@
 
                 <!-- お名前 -->
                 <div class="grid grid-cols-3 border-b border-gray-200">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                         <span class="text-sm font-medium text-white">お名前</span>
                     </div>
-                    <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                    <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                         <span class="text-[#6b5744]">{{ $validated['first_name'] }} {{ $validated['last_name'] }}</span>
                     </div>
                 </div>
 
                 <!-- 性別 -->
                 <div class="grid grid-cols-3 border-b border-gray-200">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                         <span class="text-sm font-medium text-white">性別</span>
                     </div>
-                    <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                    <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                         <span class="text-[#6b5744]">
                             @php
                                 $genderLabels = [1 => '男性', 2 => '女性', 3 => 'その他'];
@@ -34,30 +34,30 @@
 
                 <!-- メールアドレス -->
                 <div class="grid grid-cols-3 border-b border-gray-200">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                         <span class="text-sm font-medium text-white">メールアドレス</span>
                     </div>
-                    <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                    <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                         <span class="text-[#6b5744]">{{ $validated['email'] }}</span>
                     </div>
                 </div>
 
                 <!-- 電話番号 -->
                 <div class="grid grid-cols-3 border-b border-gray-200">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                         <span class="text-sm font-medium text-white">電話番号</span>
                     </div>
-                    <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                    <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                         <span class="text-[#6b5744]">{{ $validated['tel'] }}</span>
                     </div>
                 </div>
 
                 <!-- 住所 -->
                 <div class="grid grid-cols-3 border-b border-gray-200">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                         <span class="text-sm font-medium text-white">住所</span>
                     </div>
-                    <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                    <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                         <span class="text-[#6b5744]">{{ $validated['address'] }}</span>
                     </div>
                 </div>
@@ -65,10 +65,10 @@
                 <!-- 建物名 -->
                 @if (!empty($validated['building']))
                     <div class="grid grid-cols-3 border-b border-gray-200">
-                        <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                        <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                             <span class="text-sm font-medium text-white">建物名</span>
                         </div>
-                        <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                        <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                             <span class="text-[#6b5744]">{{ $validated['building'] }}</span>
                         </div>
                     </div>
@@ -76,10 +76,10 @@
 
                 <!-- お問い合わせの種類 -->
                 <div class="grid grid-cols-3 border-b border-gray-200">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                         <span class="text-sm font-medium text-white">お問い合わせの種類</span>
                     </div>
-                    <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                    <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                         <span class="text-[#6b5744]">{{ $category->content }}</span>
                     </div>
                 </div>
@@ -88,10 +88,10 @@
                 @isset($tags)
                     @if ($tags->isNotEmpty())
                         <div class="grid grid-cols-3 border-b border-gray-200">
-                            <div class="bg-[#baa999] px-6 py-4 flex items-center">
+                            <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-center">
                                 <span class="text-sm font-medium text-white">タグ</span>
                             </div>
-                            <div class="col-span-2 bg-white px-6 py-4 flex items-center">
+                            <div class="col-span-2 bg-white px-3 sm:px-6 py-4 flex items-center min-w-0 break-words">
                                 <span class="text-[#6b5744]">{{ $tags->pluck('name')->join(', ') }}</span>
                             </div>
                         </div>
@@ -100,7 +100,7 @@
 
                 <!-- お問い合わせ内容 -->
                 <div class="grid grid-cols-3">
-                    <div class="bg-[#baa999] px-6 py-4 flex items-start">
+                    <div class="bg-[#baa999] px-3 sm:px-6 py-4 flex items-start">
                         <span class="text-sm font-medium text-white">お問い合わせ内容</span>
                     </div>
                     <div class="col-span-2 bg-white px-6 py-4 flex items-start">

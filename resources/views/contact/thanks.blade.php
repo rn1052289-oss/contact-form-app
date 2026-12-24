@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="送信完了">
     <div class="relative min-h-screen flex items-center justify-center overflow-x-hidden bg-white">
         <!-- 背景の大きな "Thank you" テキスト -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none px-4">

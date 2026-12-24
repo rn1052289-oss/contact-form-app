@@ -10,6 +10,7 @@ class StoreContactRequest extends FormRequest
     {
         return true;
     }
+
     /**
      * @return array<string, mixed>
      */
@@ -23,7 +24,7 @@ class StoreContactRequest extends FormRequest
             'tel' => ['required', 'string', 'regex:/^[0-9]{10,11}$/'],
             'address' => ['required', 'string', 'max:255'],
             'building' => ['nullable', 'string', 'max:255'],
-            'category_id' => ['required', 'integer', 'exists:categories,id',],
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
             'detail' => ['required', 'string', 'max:120'],
 
             'tag_ids' => ['nullable', 'array'],
@@ -37,8 +38,8 @@ class StoreContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'last_name.required' => '姓を入力してください',
-            'first_name.required' => '名を入力してください',
+            'first_name.required' => '姓を入力してください',
+            'last_name.required' => '名を入力してください',
             'gender.required' => '性別を選択してください',
             'email.required' => 'メールアドレスを入力してください',
             'email.email' => 'メールアドレスはメール形式で入力してください',

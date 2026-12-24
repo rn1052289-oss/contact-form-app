@@ -114,14 +114,14 @@ class ContactController extends Controller
                         $stream,
                         [
                             $contact->id,
-                            $contact->first_name.' '.$contact->last_name,
+                            $this->sanitizeCsvValue($contact->first_name.' '.$contact->last_name),
                             $genderLabels[$contact->gender] ?? '',
-                            $contact->email,
-                            $contact->tel,
-                            $contact->address,
-                            $contact->building ?? '',
-                            $contact->category?->content ?? '',
-                            $contact->detail,
+                            $this->sanitizeCsvValue($contact->email),
+                            $this->sanitizeCsvValue($contact->tel),
+                            $this->sanitizeCsvValue($contact->address),
+                            $this->sanitizeCsvValue($contact->building ?? ''),
+                            $this->sanitizeCsvValue($contact->category?->content ?? ''),
+                            $this->sanitizeCsvValue($contact->detail),
                             $contact->created_at?->format('Y-m-d H:i:s') ?? '',
                         ],
                         ',',
@@ -138,5 +138,20 @@ class ContactController extends Controller
                 'Content-Type' => 'text/csv; charset=UTF-8',
             ]
         );
+    }
+
+    /**
+     * 表計算ソフトで式として実行されないよう、先頭が = + - @ タブ CR のセルの前に ' を付ける。
+     * 公開フォームの入力をそのまま出力するため、すべての文字列セルに適用する。
+     */
+    private function sanitizeCsvValue(?string $value): string
+    {
+        $value ??= '';
+
+        if ($value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'".$value;
+        }
+
+        return $value;
     }
 }

@@ -8,10 +8,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [ContactController::class, 'index'])
     ->name('contact.index');
 
+// 公開フォームは誰でも送れるため、同じ IP からの連続送信を制限する
 Route::post('/contacts/confirm', [ContactController::class, 'confirm'])
+    ->middleware('throttle:30,1')
     ->name('contacts.confirm');
 
 Route::post('/contacts', [ContactController::class, 'store'])
+    ->middleware('throttle:10,1')
     ->name('contacts.store');
 
 Route::get('/thanks', function () {
